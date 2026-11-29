@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mahi Vyas | Pixel Art Developer Portfolio</title>
+  <meta name="description" content="Pixel art developer portfolio for Mahi Vyas - Full-Stack Developer & AI/ML Engineer.">
+  
+  <!-- Google Fonts: Press Start 2P (headings) and VT323 (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- Section 1: Header -->
+    <header class="header">
+      <h1 id="hi">Hi, I'm Mahi Vyas</h1>
+      <p class="role" id="role">Full-Stack Developer, AI/ML · building things that learn</p>
+    </header>
+
+    <!-- Section 2: Pixel Room Scene -->
+    <section class="scene-container" aria-label="Interactive Pixel Room Scene">
+      <div class="scene">
+        <canvas id="scene" width="320" height="180" aria-label="Pixel art anime girl with headphones coding at a desk in a dark room"></canvas>
+        <div class="hint">♪ lo-fi coding in progress</div>
+      </div>
+    </section>
+
+    <!-- Section 3: About Card -->
+    <section class="panel about-panel" aria-label="About Me">
+      <div class="about-content">
+        <div class="section-tag">&gt; ABOUT</div>
+        <h2 id="abn">Mahi Vyas</h2>
+        <p id="abb">Building things that learn, and shipping them to the web. Specialized in Autonomous AI Agents, Code Analysis & Full-Stack Systems.</p>
+        <small id="abm">Bhubaneswar, India · 0 followers · 13 repositories</small>
+      </div>
+      <canvas id="av" width="32" height="32" aria-label="Pixel avatar of anime girl with pink headphones" title="Pixel Avatar"></canvas>
+    </section>
+
+    <!-- Section 4: Projects -->
+    <section class="projects-section" aria-label="Featured Projects">
+      <div class="section-header">
+        <span>&gt; PROJECTS</span>
+      </div>
+      <div class="projects-grid" id="pj">
+        <!-- Rendered via script.js -->
+      </div>
+    </section>
+
+    <!-- Section 5: Signal Run (Contribution History) -->
+    <section class="panel run-panel" aria-label="Signal Run Contribution Graph">
+      <div class="run-header">
+        <span id="rt">SIGNAL RUN · @MAHIVYAS001</span>
+      </div>
+      <div class="run-canvas-wrapper">
+        <canvas id="runc" width="901" height="119" aria-label="GitHub commit contribution graph runner"></canvas>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="source-link">
+        <span class="pixel-dot"></span> Built with pure HTML/CSS/JS · <a href="https://github.com/mahivyas001/pixel-portfolio" target="_blank" rel="noopener noreferrer">Source Code</a>
+      </p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

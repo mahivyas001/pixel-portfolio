@@ -1,0 +1,162 @@
+name: Deploy Pixel Portfolio to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    # Refresh contribution data every midnight UTC
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: false
+
+jobs:
+  build-and-fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch GitHub GraphQL Data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USERNAME: 'mahivyas001'
+        run: |
+          node -e '
+          const fs = require("fs");
+          const username = process.env.GH_USERNAME || "mahivyas001";
+          const token = process.env.GITHUB_TOKEN;
+
+          const query = {
+            query: `
+              query($login: String!) {
+                user(login: $login) {
+                  name
+                  bio
+                  location
+                  followers { totalCount }
+                  repositories(first: 10, isFork: false, orderBy: {field: STARGAZERS, direction: DESC}) {
+                    totalCount
+                    nodes {
+                      name
+                      description
+                      stargazerCount
+                      url
+                      primaryLanguage { name color }
+                    }
+                  }
+                  pinnedItems(first: 6, types: REPOSITORY) {
+                    nodes {
+                      ... on Repository {
+                        name
+                        description
+                        stargazerCount
+                        url
+                        primaryLanguage { name color }
+                      }
+                    }
+                  }
+                  contributionsCollection {
+                    contributionCalendar {
+                      totalContributions
+                      weeks {
+                        contributionDays {
+                          contributionCount
+                          date
+                          contributionLevel
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            `,
+            variables: { login: username }
+          };
+
+          async function run() {
+            try {
+              const res = await fetch("https://api.github.com/graphql", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "User-Agent": "Pixel-Portfolio-Builder",
+                  ...(token ? { "Authorization": `Bearer ${token}` } : {})
+                },
+                body: JSON.stringify(query)
+              });
+
+              if (!res.ok) throw new Error("Status: " + res.status);
+              const json = await res.json();
+              const user = json.data?.user;
+              if (!user) throw new Error("No user data");
+
+              const rawRepos = (user.pinnedItems?.nodes?.length > 0)
+                ? user.pinnedItems.nodes
+                : (user.repositories?.nodes || []);
+
+              const projects = rawRepos
+                .filter(r => r.name !== username)
+                .slice(0, 4)
+                .map(r => ({
+                  name: r.name,
+                  description: r.description || "Full-stack software and AI development repository.",
+                  stars: r.stargazerCount || 0,
+                  language: r.primaryLanguage?.name || "Python",
+                  color: r.primaryLanguage?.color || "#3572A5",
+                  url: r.url
+                }));
+
+              const result = {
+                name: user.name || "Mahi Vyas",
+                username: username,
+                location: user.location || "Bhubaneswar, India",
+                bio: user.bio || "Building things that learn, and shipping them to the web.",
+                followers: user.followers?.totalCount || 0,
+                totalRepos: user.repositories?.totalCount || 0,
+                totalContributions: user.contributionsCollection?.contributionCalendar?.totalContributions || 0,
+                projects,
+                weeks: user.contributionsCollection?.contributionCalendar?.weeks || []
+              };
+
+              fs.writeFileSync("data.json", JSON.stringify(result, null, 2));
+              console.log("data.json successfully generated!");
+            } catch (err) {
+              console.warn("Fetch failed, keeping existing data.json:", err.message);
+            }
+          }
+          run();
+          '
+
+      - name: Commit data.json if updated on schedule
+        if: github.event_name == 'schedule'
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add data.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update data.json with latest contributions" && git push)
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
