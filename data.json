@@ -4,9 +4,25 @@
   "location": "Bhubaneswar, India",
   "bio": "Building things that learn, and shipping them to the web.",
   "followers": 0,
-  "totalRepos": 15,
-  "totalContributions": 180,
+  "totalRepos": 17,
+  "totalContributions": 199,
   "projects": [
+    {
+      "name": "shoolin-career-poc",
+      "description": "Full-stack software and AI development repository.",
+      "stars": 0,
+      "language": "Python",
+      "color": "#3572A5",
+      "url": "https://github.com/mahivyas001/shoolin-career-poc"
+    },
+    {
+      "name": "storage-lib",
+      "description": "Full-stack software and AI development repository.",
+      "stars": 0,
+      "language": "Python",
+      "color": "#3572A5",
+      "url": "https://github.com/mahivyas001/storage-lib"
+    },
     {
       "name": "pixel-portfolio",
       "description": "Full-stack software and AI development repository.",
@@ -22,22 +38,6 @@
       "language": "JavaScript",
       "color": "#f1e05a",
       "url": "https://github.com/mayukh-codes/Rigel_Project"
-    },
-    {
-      "name": "neetcode-submissions",
-      "description": "My NeetCode.io problem submissions",
-      "stars": 0,
-      "language": "Java",
-      "color": "#b07219",
-      "url": "https://github.com/mahivyas001/neetcode-submissions"
-    },
-    {
-      "name": "K1000",
-      "description": "Full-stack software and AI development repository.",
-      "stars": 0,
-      "language": "TypeScript",
-      "color": "#3178c6",
-      "url": "https://github.com/mahivyas001/K1000"
     }
   ],
   "weeks": [
@@ -2082,9 +2082,14 @@
           "contributionLevel": "NONE"
         },
         {
-          "contributionCount": 0,
+          "contributionCount": 8,
           "date": "2026-12-22",
-          "contributionLevel": "NONE"
+          "contributionLevel": "FOURTH_QUARTILE"
+        },
+        {
+          "contributionCount": 11,
+          "date": "2026-12-23",
+          "contributionLevel": "FOURTH_QUARTILE"
         }
       ]
     }
