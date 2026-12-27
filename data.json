@@ -5,7 +5,7 @@
   "bio": "Building things that learn, and shipping them to the web.",
   "followers": 0,
   "totalRepos": 17,
-  "totalContributions": 201,
+  "totalContributions": 202,
   "projects": [
     {
       "name": "shoolin-career-poc",
@@ -41,45 +41,6 @@
     }
   ],
   "weeks": [
-    {
-      "contributionDays": [
-        {
-          "contributionCount": 0,
-          "date": "2025-12-21",
-          "contributionLevel": "NONE"
-        },
-        {
-          "contributionCount": 0,
-          "date": "2025-12-22",
-          "contributionLevel": "NONE"
-        },
-        {
-          "contributionCount": 0,
-          "date": "2025-12-23",
-          "contributionLevel": "NONE"
-        },
-        {
-          "contributionCount": 0,
-          "date": "2025-12-24",
-          "contributionLevel": "NONE"
-        },
-        {
-          "contributionCount": 0,
-          "date": "2025-12-25",
-          "contributionLevel": "NONE"
-        },
-        {
-          "contributionCount": 0,
-          "date": "2025-12-26",
-          "contributionLevel": "NONE"
-        },
-        {
-          "contributionCount": 0,
-          "date": "2025-12-27",
-          "contributionLevel": "NONE"
-        }
-      ]
-    },
     {
       "contributionDays": [
         {
@@ -2102,8 +2063,17 @@
           "contributionLevel": "NONE"
         },
         {
-          "contributionCount": 0,
+          "contributionCount": 1,
           "date": "2026-12-26",
+          "contributionLevel": "FIRST_QUARTILE"
+        }
+      ]
+    },
+    {
+      "contributionDays": [
+        {
+          "contributionCount": 0,
+          "date": "2026-12-27",
           "contributionLevel": "NONE"
         }
       ]
